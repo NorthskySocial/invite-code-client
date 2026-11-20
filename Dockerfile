@@ -1,5 +1,5 @@
 # Stage 1: Build the React application
-FROM node:26-alpine@sha256:e88a35be04478413b7c71c455cd9865de9b9360e1f43456be5951032d7ac1a66 AS build
+FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
 
 WORKDIR /app
 
@@ -20,7 +20,7 @@ ENV VITE_API_HOST=$VITE_API_HOST
 RUN npm run build
 
 # Stage 2: Serve the application using Nginx
-FROM nginx:stable-alpine@sha256:97d490c12ba55b4946b01546d1c3ed324e8d41ab1c9fcb2a616aa470620e5b46
+FROM nginx:stable-alpine@sha256:caf4e1e032a20f9c3c5e28fc7f25ffd768ad8677b4975c54193075997b3a97e3
 
 # Copy the built assets from the build stage
 COPY --from=build /app/dist /usr/share/nginx/html
